@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EggoTwin / Devlog</title>
+<meta name="description" content="Devlog e projetos do EggoTwin: jogos que adaptam clássicos da literatura brasileira.">
+<meta name="theme-color" content="#e8dec2">
+<style>
+@font-face{font-family:'W95F';src:url(W95F.otf) format('opentype');font-display:swap}
+:root,[data-tema=verde]{--papel:#0b1f0e;--tinta:#dcebd0;--tinta2:#8fae80;--ac:127,220,74;--acento:rgb(var(--ac));--sup:rgba(var(--ac),.07);--claro:#f4fbe9;--escuro:#0b1f0e;--logo1:var(--acento);--capa2:#07140a;--lado:300px;--meio:360px}
+[data-tema=pb]{--papel:#000;--tinta:#eee;--tinta2:#999;--ac:255,255,255;--acento:rgb(var(--ac));--sup:rgba(255,255,255,.07);--claro:#fff;--escuro:#000;--logo1:#fff;--capa2:#000}
+[data-tema=bp]{--papel:#fff;--tinta:#000;--tinta2:#555;--ac:0,0,0;--acento:rgb(var(--ac));--sup:rgba(0,0,0,.05);--claro:#000;--escuro:#fff;--logo1:#000;--capa2:#fff}
+[data-tema=azul]{--papel:#123276;--tinta:#fff;--tinta2:#c4dcf2;--ac:240,122,72;--acento:rgb(var(--ac));--sup:rgba(4,28,60,.38);--claro:#fff;--escuro:#0d2e55;--logo1:#E8693A;--capa2:#0d2e55}
+:root{--linha:rgba(var(--ac),.3);--terra:#E8693A}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:'W95F','Courier New',monospace;font-size:19px;line-height:1.45;overflow:hidden}
+img{display:block;max-width:100%}
+a{color:var(--acento)}
+button{font:inherit;color:inherit}
+.q{font-family:'W95F',monospace;font-weight:400;text-transform:uppercase}
+.app{display:grid;grid-template-columns:var(--lado) var(--meio) 1fr;height:100vh}
+.app.sem-meio{grid-template-columns:var(--lado) 1fr}
+.app.sem-meio .meio{display:none}
+.app>*{min-width:0;overflow-y:auto}
+
+/* lateral */
+.lado{border-right:1px solid var(--linha);background:var(--papel);display:flex;flex-direction:column}
+.lado-topo{padding:16px 20px;border-bottom:1px solid var(--linha)}
+.marca{display:block;font-size:32px;line-height:1;color:var(--terra);text-decoration:none;border:1px dashed var(--linha);border-radius:4px;padding:10px 12px 8px}
+.marca:hover{border-color:var(--acento)}
+.marca small{display:block;font-family:'W95F',monospace;text-transform:none;font-size:16px;color:var(--terra);margin-top:4px;letter-spacing:0}
+.bio{padding:16px 20px 0;font-size:18px;color:var(--tinta2)}
+.redes{padding:6px 20px 14px;display:flex;flex-wrap:wrap;gap:8px;font-size:17px}
+.redes a{text-decoration:none;border:1px dashed var(--linha);border-radius:4px;padding:3px 10px 1px}
+.redes a:hover{background:rgba(var(--ac),.1);border-color:var(--acento)}
+nav{padding:6px 12px 20px;flex:1}
+nav a,nav .grupo-b{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:6px 8px;border:1px dashed var(--linha);background:none;text-decoration:none;color:var(--tinta);cursor:pointer;border-radius:4px;font-size:20px;margin-bottom:5px}
+nav a:hover,nav .grupo-b:hover{background:rgba(var(--ac),.1)}
+nav a.on{color:var(--acento);background:conic-gradient(rgba(var(--ac),.22) 25%,transparent 0 50%,rgba(var(--ac),.22) 0 75%,transparent 0) 0 0/4px 4px,var(--sup);box-shadow:inset 0 0 0 1px var(--linha)}
+nav .grupo-b{color:var(--terra);font-size:18px;text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
+.grupo-b i{font-style:normal;color:var(--terra);font-family:monospace}
+.grupo-i{padding-left:18px}
+nav a.sub{font-size:17px;margin-left:14px;width:calc(100% - 14px);color:var(--tinta2)}
+nav a.sub:hover{color:var(--tinta)}
+.grupo-i[hidden]{display:none}
+.abrir-t{margin:0 20px 12px;display:flex;align-items:center;gap:8px;width:calc(100% - 40px);padding:8px 12px 6px;border:1px solid var(--linha);background:var(--sup);color:var(--tinta);border-radius:4px;cursor:pointer;font-size:18px;text-align:left}
+.abrir-t:hover{border-color:var(--acento)}
+.abrir-t i{font-style:normal;color:var(--acento)}
+.lado-fim{border-top:1px solid var(--linha);padding:12px 20px;font-size:15px;color:var(--tinta2)}
+
+.foto-eu{display:flex;align-items:center;justify-content:center;width:min(100%,320px);aspect-ratio:1/1;border:1px dashed var(--linha);border-radius:6px;background:var(--sup);margin:6px 0 20px;overflow:hidden;color:var(--tinta2);text-align:center;padding:12px}
+.foto-eu img{width:100%;height:100%;object-fit:cover}
+
+.logo-lado{display:block;padding:14px 20px 0}
+.logo{display:block;width:100%;max-width:200px;height:auto;margin:0 auto}
+.logo .l1{fill:var(--logo1);transition:fill .2s}
+.logo .l2{fill:var(--claro);transition:fill .2s}
+[data-tema=pb] .logo .l2{fill:#9a9a9a}
+[data-tema=bp] .logo .l2{fill:#888}
+
+/* brilho sutil no hover */
+nav a,nav .grupo-b,.redes a,.marca,.abrir-t,.btn,.card,.tc{transition:box-shadow .2s,border-color .2s,background .2s}
+nav a:hover,nav .grupo-b:hover,.redes a:hover,.marca:hover,.abrir-t:hover,.btn:hover,.card:hover,.tc:hover{border-color:var(--acento);box-shadow:0 0 10px rgba(var(--ac),.28),inset 0 0 8px rgba(var(--ac),.08)}
+nav a.on:hover{box-shadow:0 0 10px rgba(var(--ac),.28),inset 0 0 0 1px var(--linha)}
+.card.on:hover{box-shadow:0 0 0 1px var(--acento),0 0 12px rgba(var(--ac),.3)}
+
+.banner{border:1px dashed var(--linha);border-radius:6px;overflow:hidden;margin:6px 0 8px;background:var(--sup)}
+.banner img{width:100%;height:auto;image-rendering:pixelated}
+
+/* meio */
+.meio{border-right:1px solid var(--linha);background:var(--papel);padding:16px}
+.meio h1{color:var(--terra);margin:0 0 4px;font-size:30px;line-height:1;font-family:'W95F',monospace;font-weight:400;text-transform:uppercase}
+.meio .cont{color:var(--tinta2);font-size:17px;margin:0 0 14px}
+.card{text-decoration:none;color:var(--tinta);display:block;width:100%;text-align:left;background:var(--sup);border:1px dashed var(--linha);border-radius:6px;overflow:hidden;margin-bottom:14px;cursor:pointer;padding:0;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--acento)}
+.card.on{border:1px dashed var(--acento);box-shadow:0 0 0 1px var(--acento)}
+.card .capa{aspect-ratio:16/9;background:var(--capa2);display:flex;align-items:center;justify-content:center;color:#ece3cc;font-size:40px;text-align:center;line-height:.95;padding:0}
+.card .capa img{width:100%;height:100%;object-fit:cover}
+.card .capa.cort{background:linear-gradient(135deg,#b5502f,#4a1f10)}
+.card .capa{border-bottom:1px dashed var(--linha)}
+.card .info{padding:10px 14px 12px;background:var(--claro);color:var(--escuro)}
+.card .info span{color:var(--escuro);opacity:.7}
+.card b{display:block;font-size:23px;line-height:1.1;color:var(--escuro)}
+.card span{font-size:16px}
+
+/* detalhe */
+.det{background:var(--papel);padding:22px 30px 60px}
+.det .topo{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;color:var(--tinta2);font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+.det h1{color:var(--terra);margin:0 0 6px;font-family:'W95F',monospace;font-weight:400;text-transform:uppercase;font-size:clamp(32px,4.2vw,50px);line-height:1}
+.lead{font-size:24px;color:var(--tinta2);margin:0 0 18px;line-height:1.25}
+.det p{margin:0 0 14px;max-width:62ch}
+.det .hero{border:1px dashed var(--linha);border-radius:6px;overflow:hidden;margin:0 0 18px;background:var(--capa2)}
+.meta{margin:22px 0;border-top:1px solid var(--linha)}
+.meta div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--linha)}
+.meta dt{color:var(--tinta2)}.meta dd{margin:0;text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.tags span{border:1px dashed var(--linha);padding:1px 10px;font-size:16px;border-radius:99px;color:var(--tinta2)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.btn{display:inline-block;font-family:'W95F',monospace;text-transform:uppercase;text-decoration:none;font-size:22px;line-height:1;padding:12px 20px 10px;background:var(--claro);color:var(--escuro);border:1px solid var(--claro);border-radius:4px;backdrop-filter:blur(2px);transition:background .15s}
+.btn:hover{background:var(--acento);border-color:var(--acento)}
+.btn.sec{background:transparent;color:var(--tinta);border-color:var(--linha)}
+.btn.sec:hover{background:rgba(var(--ac),.1);color:var(--tinta)}
+.det h2{font-family:'W95F',monospace;font-weight:400;text-transform:uppercase;font-size:28px;margin:26px 0 10px;color:var(--terra)}
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fotos button{padding:0;border:1px dashed var(--linha);background:var(--sup);cursor:zoom-in;border-radius:4px;overflow:hidden}
+.fotos img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.dv{border:1px dashed var(--linha);border-radius:6px;background:var(--sup);margin:0 0 10px}
+.dv summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 14px}
+.dv summary::-webkit-details-marker{display:none}
+.dv summary b{font-weight:400;color:var(--terra);font-size:20px}
+.dv summary i{font-style:normal;color:var(--tinta2);margin-right:10px}
+.dv summary i:before{content:'[+]'}
+.dv[open] summary i:before{content:'[-]'}
+.dv summary span{color:var(--tinta2);white-space:nowrap}
+.dv summary:hover{box-shadow:0 0 14px rgba(var(--ac),.2)}
+.dv .dv-c{padding:0 14px 14px;border-top:1px dashed var(--linha)}
+.dv .dv-c p{margin:12px 0}
+.dv .dv-img{display:block;width:100%;height:auto;margin:14px 0 0;border:1px dashed var(--linha);border-radius:4px}
+.lista-d{list-style:none;margin:0;padding:0}
+.lista-d li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--linha)}
+.lista-d span{color:var(--tinta2);white-space:nowrap}
+.vazio{color:var(--tinta2);font-style:italic}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:88vh;display:block}
+#lb button{position:absolute;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:34px;line-height:1;padding:8px 16px;cursor:pointer}
+#lb .x{top:16px;right:16px}#lb .p{left:16px;top:50%}#lb .n{right:16px;top:50%}
+#lb figure{position:relative;margin:0;line-height:0;border:1px dashed var(--linha)}
+#lb .leg{position:absolute;left:0;right:0;bottom:0;line-height:1.35;padding:28px 16px 12px;color:#fff;font-size:18px;background:linear-gradient(to top,rgba(0,0,0,.88) 35%,rgba(0,0,0,0));display:flex;justify-content:space-between;gap:16px;align-items:flex-end}
+#lb .leg:empty{display:none}
+#lb .leg b{font-weight:400;color:var(--terra);text-transform:uppercase;display:block}
+#lb .leg em{font-style:normal;white-space:nowrap;color:var(--tinta2)}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.galeria button{padding:0;border:1px dashed var(--linha);background:var(--sup);cursor:zoom-in;border-radius:4px;overflow:hidden;position:relative;transition:box-shadow .2s}
+.galeria button:hover{box-shadow:0 0 14px rgba(var(--ac),.28)}
+.galeria img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.galeria.ctn img{object-fit:contain;background:#fff;image-rendering:pixelated;padding:6px}
+.galeria.ctn button{background:#fff}
+
+.bar-m{display:none}
+@media(max-width:1100px){:root{--lado:240px;--meio:300px}.det{padding:20px}}
+@media(max-width:820px){
+  body{overflow:auto;height:auto}
+  .app{display:block;height:auto}
+  .app>*{overflow:visible}
+  .lado{border-right:0;border-bottom:1px solid var(--linha)}
+  nav,.bio,.redes,.lado-fim,.logo-lado{display:none}
+  .lado.aberto nav,.lado.aberto .bio,.lado.aberto .redes,.lado.aberto .lado-fim,.lado.aberto .logo-lado{display:block}
+  .lado-topo{display:flex;align-items:center;justify-content:space-between}
+  .bar-m{display:block;background:none;border:1px solid var(--linha);font-size:26px;line-height:1;padding:6px 12px;cursor:pointer}
+  .meio{border-right:0;border-bottom:1px solid var(--linha)}
+  .fotos,.galeria{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="lado" id="lado">
+    <div class="lado-topo">
+      <a class="marca q" href="#/">EggoTwin<small>Devlog / jogos de clássicos brasileiros</small></a>
+      <button class="bar-m" id="bm" aria-label="Menu" aria-expanded="false">≡</button>
+    </div>
+    <a class="logo-lado" href="#/" aria-label="EggoTwin, início"><svg class="logo" viewBox="0 0 340 302" shape-rendering="crispEdges" role="img" aria-label="Logo do EggoTwin"><path class="l1" d="M220 0h10v10h-10zM10 0h70v20h-70zM190 10h40v10h-40zM180 20h20v10h-20zM10 20h20v20h-20zM170 30h20v10h-20zM170 40h10v10h-10zM0 40h80v10h-80zM160 50h20v40h-20zM10 50h20v40h-20zM170 90h10v10h-10zM20 90h10v10h-10zM200 90h40v20h-40zM20 100h20v10h-20zM170 100h20v10h-20zM220 110h20v10h-20zM180 110h20v10h-20zM30 110h20v10h-20zM190 120h50v10h-50zM40 120h40v10h-40zM200 130h40v10h-40zM50 130h30v10h-30zM246 162h10v10h-10zM296 162h10v20h-10zM16 162h90v20h-90zM246 172h30v10h-30zM246 182h60v10h-60zM276 192h30v10h-30zM126 162h20v110h-20zM166 162h20v120h-20zM86 182h20v100h-20zM116 272h40v10h-40zM146 282h40v10h-40zM86 282h40v10h-40zM46 182h10v120h-10zM246 192h20v110h-20zM296 202h10v100h-10zM86 292h30v10h-30zM156 292h30v10h-30z"/><path class="l2" d="M140 0h10v10h-10zM290 0h10v10h-10zM270 10h50v10h-50zM110 10h40v10h-40zM260 20h20v10h-20zM310 20h20v10h-20zM100 20h20v10h-20zM90 30h20v10h-20zM250 30h20v10h-20zM320 30h20v20h-20zM90 40h10v10h-10zM250 40h10v30h-10zM240 70h20v10h-20zM80 50h20v40h-20zM330 50h10v50h-10zM250 80h10v20h-10zM90 90h10v10h-10zM120 90h40v20h-40zM90 100h20v10h-20zM320 100h20v10h-20zM250 100h20v10h-20zM140 110h20v10h-20zM260 110h10v10h-10zM310 110h20v10h-20zM100 110h20v10h-20zM260 120h70v10h-70zM110 120h50v10h-50zM120 130h40v10h-40zM280 130h30v10h-30zM206 162h20v140h-20z"/></svg></a>
+    <p class="bio">Estúdio solo de Filipe Medeiros dos Santos, de Camboriú (SC). Leva clássicos da literatura brasileira para os jogos, com pixel art e simulação burocrática.</p>
+    <div class="redes">
+      <a href="https://eggotwin.itch.io" target="_blank" rel="noopener">itch.io</a>
+      <a href="https://www.instagram.com/oalienistaeg" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://x.com/_TheAlienist" target="_blank" rel="noopener">X</a>
+      <a href="https://www.tiktok.com/@thealienistgame" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@eggotwin" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:felipesantoaus@gmail.com">E-mail</a>
+    </div>
+    <nav aria-label="Site">
+      <a href="#/" data-r="home">Home</a>
+      <a href="#/galeria" data-r="galeria">Galeria</a>
+      <button class="grupo-b" data-g="gp" aria-expanded="true"><i>[-]</i> Projetos</button>
+      <div class="grupo-i" id="gp">
+        <a href="#/alienista" data-r="alienista">O Alienista</a>
+        <a href="#/cortico" data-r="cortico">O Cortiço</a>
+      </div>
+      <button class="grupo-b" data-g="gd" aria-expanded="true"><i>[-]</i> Devlogs</button>
+      <div class="grupo-i" id="gd">
+        <a href="#/devlogs" data-r="devlogs">Todos os devlogs</a>
+        <a href="#/artigos" data-r="artigos">Artigos</a>
+      </div>
+    </nav>
+    <button class="abrir-t" id="abt" title="Clique para trocar o tema"><i>[T]</i> <span id="nt">Verde</span></button>
+    <div class="lado-fim">© EggoTwin / Camboriú, SC</div>
+  </aside>
+
+  <section class="meio" id="meio" aria-label="Lista"></section>
+  <main class="det" id="det" aria-live="polite"></main>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Ampliar imagem">
+  <button class="x" aria-label="Fechar">×</button><button class="p" aria-label="Anterior">‹</button>
+  <figure><img alt=""><figcaption class="leg"></figcaption></figure><button class="n" aria-label="Próxima">›</button>
+</div>
+
+<script>
+/* ---- CONTEÚDO (edite aqui) ---- */
+var PROJETOS={
+ alienista:{
+  nome:'O Alienista', sub:'São ou alienado?', status:'90% concluído',
+  lead:'Interne e trate loucos no primeiro hospício do Brasil.',
+  capa:'capa.webp',
+  texto:[
+   'O Dr. Simão Bacamarte abriu as portas da Casa Verde, o primeiro manicômio do Brasil. Você é o Inspetor: sem nome, só com uma mesa e um carimbo.',
+   'Todo dia, uma fila de cidadãos denunciados chega ao seu balcão. Interrogue, leia os documentos, encontre as evidências, preencha tudo e só então decida. Itaguaí não esquece suas decisões.'
+  ],
+  meta:[['Baseado em','O Alienista, de Machado de Assis'],['Plataforma','PC'],['Estilo','Pixel art'],['Gênero','Simulação burocrática, dedução psicológica'],['Lançamento','03/2027'],['Preço','Gratuito, sem microtransações']],
+  tags:['pixel art','simulação','Machado de Assis','Godot'],
+  /* Para ligar o botão Press kit, cole o link na linha abaixo (entre as aspas vazias) */
+  links:[['Jogar a demo','https://eggotwin.itch.io/o-alienista',1],['Press kit','',0]].filter(function(l){return l[1]}),
+  fotos:[['tela-interrogatorio.webp','Interrogatório'],['tela-dossie.webp','Dossiê'],['tela-decretos.webp','Decretos'],['tela-tratamentos.webp','Tratamentos'],['tela-familia.webp','Família'],['tela-guia.webp','Guia de encaminhamento']],
+  premios:[['Melhor Narrativa Estudante','SBGames 2026'],['Melhor Ambientação','Power UP 2026'],['Melhor Trabalho Ensino Superior','FICE'],['Finalista: Melhor Jogo, Melhor Design e Serious Game Estudante','SBGames 2026'],['Seleção oficial','STUN']],
+  devlog:[['Bem-vindo à primeira DEMO','21 jun 2026','https://eggotwin.itch.io/o-alienista/devlog/1560181/bem-vindo-a-primeira-demo','Boas-vindas a todos que vão testar a primeira demo de O Alienista!\nÉ com muita empolgação que disponibilizo essa versão inicial do meu projeto. O objetivo principal desta etapa não é apresentar um jogo finalizado, mas sim construir a melhor experiência possível junto com vocês. Por isso, a sua participação é fundamental para mim!','devlog-demo.gif']]
+ },
+ cortico:{
+  nome:'O Cortiço', sub:'No Meu Cortiço Não', status:'Em desenvolvimento',
+  lead:'Uma simulação burocrática na era das inspeções sanitárias do Rio.',
+  capa:'capa-cortico.webp',
+  texto:[
+   'Novo jogo do EggoTwin, inspirado em O Cortiço, de Aluísio Azevedo. Uma simulação burocrática no estilo de Papers, Please, ambientada no Rio de Janeiro da época das inspeções sanitárias.',
+   'Projeto em desenvolvimento ativo. As primeiras imagens e o diário de desenvolvimento aparecem aqui assim que estiverem prontos.'
+  ],
+  meta:[['Baseado em','O Cortiço, de Aluísio Azevedo'],['Gênero','Simulação burocrática'],['Status','Em desenvolvimento']],
+  tags:['simulação','Aluísio Azevedo','Rio de Janeiro','Godot'],
+  links:[],fotos:[],premios:[],devlog:[]
+ }
+};
+var ORDEM=['alienista','cortico'];
+
+/* ---- APP ---- */
+var meio=document.getElementById('meio'),det=document.getElementById('det');
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function lista(sel){
+  meio.innerHTML='';
+  meio.appendChild(el('h1','','Projetos'));
+  meio.appendChild(el('p','cont',ORDEM.length+' projetos'));
+  ORDEM.forEach(function(k){
+    var p=PROJETOS[k],a=el('a','card'+(sel===k?' on':''));a.href='#/'+k;
+    var capa=p.capa?'<div class="capa"><img src="'+p.capa+'" alt="" loading="lazy"></div>':'<div class="capa cort q">'+esc(p.nome)+'</div>';
+    a.innerHTML=capa+'<div class="info"><b>'+esc(p.nome)+'</b><span>'+esc(p.status)+' / '+esc(p.sub)+'</span></div>';
+    meio.appendChild(a);
+  });
+}
+
+function listaDevlogs(){
+  meio.innerHTML='';
+  meio.appendChild(el('h1','','Devlogs'));
+  var tot=0;ORDEM.forEach(function(k){tot+=PROJETOS[k].devlog.length});
+  meio.appendChild(el('p','cont',tot+(tot===1?' post':' posts')));
+  ORDEM.forEach(function(k){PROJETOS[k].devlog.forEach(function(d){
+    var a=el('a','card');a.href=d[2];a.target='_blank';a.rel='noopener';
+    a.innerHTML='<div class="info"><b>'+esc(d[0])+'</b><span>'+esc(PROJETOS[k].nome)+' / '+esc(d[1])+'</span></div>';meio.appendChild(a)})});
+}
+function devlogs(){
+  var h='<div class="topo"><span>Devlogs</span></div><h1>Devlogs</h1><p class="lead">O diário de desenvolvimento de cada projeto.</p>';
+  ORDEM.forEach(function(k){var p=PROJETOS[k];h+='<h2>'+esc(p.nome)+'</h2>';
+    h+=p.devlog.length?'<ul class="lista-d">'+p.devlog.map(function(d){return '<li><a href="'+d[2]+'" target="_blank" rel="noopener">'+esc(d[0])+'</a><span>'+esc(d[1])+'</span></li>'}).join('')+'</ul>':'<p class="vazio">Ainda sem posts.</p>'});
+  det.innerHTML=h;
+}
+/* Artigos: [titulo, ano/evento, link, resumo] */
+var ARTIGOS=[];
+function listaArtigos(){
+  meio.innerHTML='';
+  meio.appendChild(el('h1','','Artigos'));
+  meio.appendChild(el('p','cont',ARTIGOS.length+(ARTIGOS.length===1?' artigo':' artigos')));
+  if(!ARTIGOS.length){meio.appendChild(el('p','vazio','Ainda sem artigos.'));return}
+  ARTIGOS.forEach(function(a){var c=el('a','card');c.href=a[2];c.target='_blank';c.rel='noopener';
+    c.innerHTML='<div class="info"><b>'+esc(a[0])+'</b><span>'+esc(a[1])+'</span></div>';meio.appendChild(c)});
+}
+function artigos(){
+  var h='<div class="topo"><span>Artigos</span></div><h1>Artigos</h1><p class="lead">Trabalhos acadêmicos escritos durante a faculdade.</p>';
+  h+=ARTIGOS.length?'<ul class="lista-d">'+ARTIGOS.map(function(a){return '<li><a href="'+a[2]+'" target="_blank" rel="noopener">'+esc(a[0])+'</a><span>'+esc(a[1])+'</span></li>'}).join('')+'</ul>':'<p class="vazio">Os artigos aparecem aqui assim que forem adicionados.</p>';
+  det.innerHTML=h;
+}
+function home(){
+  det.innerHTML='<div class="topo"><span>Home</span></div>'+
+   '<h1>EggoTwin</h1><p class="lead">Devlog e projetos de um estúdio solo que leva clássicos da literatura brasileira para os jogos.</p>'+
+   '<p>Aqui ficam os jogos em que estou trabalhando e o diário de desenvolvimento de cada um. Escolha um projeto na lista ao lado ou no menu.</p>'+
+   '<div class="banner"><img src="banner.webp" alt="Banner do EggoTwin: cena do mercado de O Cortiço com a logo do estúdio"></div>'+
+   '<h2>Projetos</h2><ul class="lista-d">'+ORDEM.map(function(k){var p=PROJETOS[k];return '<li><a href="#/'+k+'">'+esc(p.nome)+'</a><span>'+esc(p.status)+'</span></li>'}).join('')+'</ul>';
+}
+
+/* Devlogs de cada projeto: [título, data, link, trecho (\n separa parágrafos), imagem ou GIF opcional, ex.: 'devlog-demo.gif'] */
+/* Galeria: cada item é [arquivo, título, comentário que aparece no rodapé ao ampliar] */
+var G_PROJ=[
+ ['tela-interrogatorio.webp','Interrogatório','Escreva aqui um comentário sobre esta imagem.'],
+ ['tela-dossie.webp','Dossiê','Escreva aqui um comentário sobre esta imagem.'],
+ ['tela-decretos.webp','Decretos','Escreva aqui um comentário sobre esta imagem.'],
+ ['tela-tratamentos.webp','Tratamentos','Escreva aqui um comentário sobre esta imagem.'],
+ ['tela-familia.webp','Família','Escreva aqui um comentário sobre esta imagem.'],
+ ['tela-guia.webp','Guia','Escreva aqui um comentário sobre esta imagem.'],
+ ['capa.webp','Capa de O Alienista','Escreva aqui um comentário sobre esta imagem.'],
+ ['capa-cortico.webp','Capa de O Cortiço','Escreva aqui um comentário sobre esta imagem.'],
+ ['banner.webp','Banner do EggoTwin','Escreva aqui um comentário sobre esta imagem.']
+];
+var GALERIA=[
+ {nome:'Projetos',fotos:G_PROJ},
+ {nome:'Portfólio 2026',contain:true,fotos:[
+  ['portfolio-01.png','Portfólio','',1],
+  ['portfolio-02.png','Mercado e caranguejo','',1],
+  ['portfolio-03.png','Pinça de caranguejo','',1],
+  ['portfolio-04.png','Interface e personagens','',1],
+  ['portfolio-05.png','Casa','',1],
+  ['portfolio-06.png','Vegetação','',1],
+  ['portfolio-07.png','Tronco, formigas e cabana','',1],
+  ['portfolio-08.png','Retrato de palhaço','',1]
+ ]}
+];
+function listaGaleria(){meio.innerHTML=''}
+function galeria(){
+  var tot=0;GALERIA.forEach(function(g){tot+=g.fotos.length});
+  var h='<div class="topo"><span>Galeria</span><span>'+tot+' imagens</span></div><h1>Galeria</h1><p class="lead">Telas, capas e artes dos projetos.</p>';
+  GALERIA.forEach(function(g,si){
+    h+='<h2>'+esc(g.nome)+'</h2>';
+    h+=g.fotos.length?'<div class="galeria'+(g.contain?' ctn':'')+'">'+g.fotos.map(function(f,n){return '<button data-s="'+si+'" data-f="'+n+'" aria-label="Ampliar: '+esc(f[1])+'"><img src="'+f[0]+'" alt="'+esc(f[1])+'" loading="lazy"></button>'}).join('')+'</div>':'<p class="vazio">As imagens desta seção aparecem aqui assim que forem adicionadas.</p>';
+  });
+  det.innerHTML=h;
+}
+var fotosAtuais=[];
+function projeto(k){
+  var p=PROJETOS[k],i=ORDEM.indexOf(k),h='';
+  h+='<div class="topo"><span>Projeto</span><span>'+(i+1)+' / '+ORDEM.length+'</span></div>';
+  h+='<h1>'+esc(p.nome)+'</h1><div class="lead">'+esc(p.lead)+'</div>';
+  if(p.capa)h+='<div class="hero"><img src="'+p.capa+'" alt="Capa de '+esc(p.nome)+'"></div>';
+  if(p.links.length)h+='<div class="links">'+p.links.map(function(l){return '<a class="btn'+(l[2]?'':' sec')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join('')+'</div>';
+  h+=p.texto.map(function(t){return '<p>'+esc(t)+'</p>'}).join('');
+  h+='<dl class="meta">'+p.meta.map(function(m){return '<div><dt>'+esc(m[0])+'</dt><dd>'+esc(m[1])+'</dd></div>'}).join('')+'</dl>';
+  h+='<div class="tags">'+p.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>';
+  if(p.fotos.length)h+='<h2>Telas</h2><div class="fotos">'+p.fotos.map(function(f,n){return '<button data-f="'+n+'" aria-label="Ampliar: '+esc(f[1])+'"><img src="'+f[0]+'" alt="'+esc(f[1])+'" loading="lazy"></button>'}).join('')+'</div>';
+  if(p.premios.length)h+='<h2>Prêmios e seleções</h2><ul class="lista-d">'+p.premios.map(function(x){return '<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></li>'}).join('')+'</ul>';
+  h+='<h2>Devlog</h2>';
+  h+=p.devlog.length?p.devlog.map(function(d,n){
+    if(!d[3])return '<div class="dv"><summary style="display:flex;justify-content:space-between;padding:11px 14px"><a href="'+d[2]+'" target="_blank" rel="noopener">'+esc(d[0])+'</a><span style="color:var(--tinta2)">'+esc(d[1])+'</span></summary></div>';
+    return '<details class="dv"'+(n===0?' open':'')+'><summary><b><i></i>'+esc(d[0])+'</b><span>'+esc(d[1])+'</span></summary><div class="dv-c">'+(d[4]?'<img class="dv-img" src="'+d[4]+'" alt="'+esc(d[0])+'">':'')+d[3].split('\n').map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'<a class="btn sec" href="'+d[2]+'" target="_blank" rel="noopener">Ler devlog completo</a></div></details>'}).join(''):'<p class="vazio">Ainda sem posts.</p>';
+  det.innerHTML=h;fotosAtuais=p.fotos;
+}
+
+function rota(){
+  var r=(location.hash||'#/').replace('#/','')||'home';
+  if(r!=='home'&&r!=='galeria'&&r!=='devlogs'&&r!=='artigos'&&!PROJETOS[r])r='home';
+  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.r===r)});
+  document.querySelector('.app').classList.toggle('sem-meio',r==='galeria');
+  if(r==='galeria'){listaGaleria();galeria()}
+  else if(r==='devlogs'){listaDevlogs();devlogs()}
+  else if(r==='artigos'){listaArtigos();artigos()}
+  else{lista(r==='home'?null:r);if(r==='home')home();else projeto(r)}
+  det.scrollTop=0;window.scrollTo(0,0);
+  document.title=(r==='home'?'':(r==='galeria'?'Galeria':r==='devlogs'?'Devlogs':r==='artigos'?'Artigos':PROJETOS[r].nome)+' / ')+'EggoTwin / Devlog';
+  document.getElementById('lado').classList.remove('aberto');
+}
+window.addEventListener('hashchange',rota);rota();
+
+/* posts de devlog no menu lateral */
+(function(){var gd=document.getElementById('gd'),art=gd.querySelector('[data-r=artigos]');
+  ORDEM.forEach(function(k){PROJETOS[k].devlog.forEach(function(d){
+    var a=document.createElement('a');a.className='sub';a.href=d[2];a.target='_blank';a.rel='noopener';a.textContent=d[0];gd.insertBefore(a,art)})});
+})();
+/* menu */
+document.querySelectorAll('.grupo-b').forEach(function(b){b.onclick=function(){var g=document.getElementById(b.dataset.g),o=g.hidden;g.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('i').textContent=o?'[-]':'[+]'}});
+/* temas */
+var NOMES={verde:'Verde',pb:'Preto e branco',bp:'Branco e preto',azul:'Azul e terracota'},SEQ=['verde','pb','bp','azul'];
+var atual='verde';
+function tema(t){atual=t;document.documentElement.setAttribute('data-tema',t);
+  document.getElementById('nt').textContent=NOMES[t];
+  try{localStorage.setItem('eggotwin-tema',t)}catch(e){}}
+document.getElementById('abt').onclick=function(){tema(SEQ[(SEQ.indexOf(atual)+1)%SEQ.length])};
+var t0='verde';try{t0=localStorage.getItem('eggotwin-tema')||'verde'}catch(e){}
+tema(NOMES[t0]?t0:'verde');
+var bm=document.getElementById('bm'),lado=document.getElementById('lado');
+bm.onclick=function(){var o=lado.classList.toggle('aberto');bm.setAttribute('aria-expanded',o)};
+
+/* lightbox */
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),leg=lb.querySelector('.leg'),ix=0;
+function ver(n){ix=(n+fotosAtuais.length)%fotosAtuais.length;var f=fotosAtuais[ix];im.src=f[0];im.alt=f[1];im.style.imageRendering=f[3]?'pixelated':'';
+  leg.innerHTML=(f[1]||f[2])?'<span><b>'+esc(f[1])+'</b>'+esc(f[2]||'')+'</span><em>'+(ix+1)+' / '+fotosAtuais.length+'</em>':'';}
+det.addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b){if(b.dataset.s!==undefined)fotosAtuais=GALERIA[+b.dataset.s].fotos;ver(+b.dataset.f);lb.classList.add('on')}});
+function fechar(){lb.classList.remove('on')}
+lb.querySelector('.x').onclick=fechar;lb.querySelector('.p').onclick=function(){ver(ix-1)};lb.querySelector('.n').onclick=function(){ver(ix+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)fechar()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')fechar();if(e.key==='ArrowLeft')ver(ix-1);if(e.key==='ArrowRight')ver(ix+1)});
+</script>
+</body>
+</html>
