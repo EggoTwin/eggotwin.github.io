@@ -7,12 +7,24 @@
 <meta name="description" content="Devlog e projetos do EggoTwin: jogos que adaptam clássicos da literatura brasileira.">
 <meta name="theme-color" content="#e8dec2">
 <style>
-@font-face{font-family:'W95F';src:url(W95F.otf) format('opentype');font-display:swap}
+@font-face{font-family:'W95F';src:url(assets/W95F.otf) format('opentype');font-display:swap}
 :root,[data-tema=verde]{--papel:#0b1f0e;--tinta:#dcebd0;--tinta2:#8fae80;--ac:127,220,74;--acento:rgb(var(--ac));--sup:rgba(var(--ac),.07);--claro:#f4fbe9;--escuro:#0b1f0e;--logo1:var(--acento);--capa2:#07140a;--lado:300px;--meio:360px}
 [data-tema=pb]{--papel:#000;--tinta:#eee;--tinta2:#999;--ac:255,255,255;--acento:rgb(var(--ac));--sup:rgba(255,255,255,.07);--claro:#fff;--escuro:#000;--logo1:#fff;--capa2:#000}
 [data-tema=bp]{--papel:#fff;--tinta:#000;--tinta2:#555;--ac:0,0,0;--acento:rgb(var(--ac));--sup:rgba(0,0,0,.05);--claro:#000;--escuro:#fff;--logo1:#000;--capa2:#fff}
 [data-tema=azul]{--papel:#123276;--tinta:#fff;--tinta2:#c4dcf2;--ac:240,122,72;--acento:rgb(var(--ac));--sup:rgba(4,28,60,.38);--claro:#fff;--escuro:#0d2e55;--logo1:#E8693A;--capa2:#0d2e55}
+[data-tema=azul2]{--papel:#0d65cd;--tinta:#fff;--tinta2:#cfe3fb;--ac:212,88,31;--acento:rgb(var(--ac));--sup:rgba(3,30,80,.34);--claro:#fff;--escuro:#0a3f86;--logo1:#D4581F;--capa2:#0a3f86}
+[data-tema=rosa]{--papel:#0a0a0c;--tinta:#f4e9ef;--tinta2:#b98fa6;--ac:255,92,173;--acento:rgb(var(--ac));--sup:rgba(255,92,173,.07);--claro:#fff;--escuro:#000;--logo1:#FF5CAD;--capa2:#000}
 :root{--linha:rgba(var(--ac),.3);--terra:#E8693A}
+[data-tema=azul2]{--terra:#D4581F}
+[data-tema=rosa]{--terra:#FF5CAD}
+[data-tema=azul2] .redes a,[data-tema=azul2] .marca small,[data-tema=azul2] nav .grupo-b,[data-tema=azul2] .grupo-b i{color:var(--tinta)}
+html{color-scheme:dark}[data-tema=bp]{color-scheme:light}
+*{scrollbar-width:thin;scrollbar-color:rgba(var(--ac),.45) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(var(--ac),.35);border:2px solid var(--papel);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:rgba(var(--ac),.65)}
+::-webkit-scrollbar-corner{background:transparent}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--papel);color:var(--tinta);font-family:'W95F','Courier New',monospace;font-size:19px;line-height:1.45;overflow:hidden}
@@ -59,6 +71,7 @@ nav a.sub:hover{color:var(--tinta)}
 .logo .l2{fill:var(--claro);transition:fill .2s}
 [data-tema=pb] .logo .l2{fill:#9a9a9a}
 [data-tema=bp] .logo .l2{fill:#888}
+[data-tema=rosa] .logo .l2{fill:#f4e9ef}
 
 /* brilho sutil no hover */
 nav a,nav .grupo-b,.redes a,.marca,.abrir-t,.btn,.card,.tc{transition:box-shadow .2s,border-color .2s,background .2s}
@@ -86,7 +99,7 @@ nav a.on:hover{box-shadow:0 0 10px rgba(var(--ac),.28),inset 0 0 0 1px var(--lin
 .card span{font-size:16px}
 
 /* detalhe */
-.det{background:var(--papel);padding:22px 30px 60px}
+.det{background-color:var(--papel);background-image:radial-gradient(circle,rgba(var(--ac),.26) 1.3px,transparent 1.8px);background-size:30px 30px;background-position:15px 15px;background-attachment:local;padding:22px 30px 60px}
 .det .topo{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;color:var(--tinta2);font-size:16px;text-transform:uppercase;letter-spacing:.06em}
 .det h1{color:var(--terra);margin:0 0 6px;font-family:'W95F',monospace;font-weight:400;text-transform:uppercase;font-size:clamp(32px,4.2vw,50px);line-height:1}
 .lead{font-size:24px;color:var(--tinta2);margin:0 0 18px;line-height:1.25}
@@ -207,7 +220,7 @@ var PROJETOS={
  alienista:{
   nome:'O Alienista', sub:'São ou alienado?', status:'90% concluído',
   lead:'Interne e trate loucos no primeiro hospício do Brasil.',
-  capa:'capa.webp',
+  capa:'assets/capa.webp',
   texto:[
    'O Dr. Simão Bacamarte abriu as portas da Casa Verde, o primeiro manicômio do Brasil. Você é o Inspetor: sem nome, só com uma mesa e um carimbo.',
    'Todo dia, uma fila de cidadãos denunciados chega ao seu balcão. Interrogue, leia os documentos, encontre as evidências, preencha tudo e só então decida. Itaguaí não esquece suas decisões.'
@@ -215,15 +228,15 @@ var PROJETOS={
   meta:[['Baseado em','O Alienista, de Machado de Assis'],['Plataforma','PC'],['Estilo','Pixel art'],['Gênero','Simulação burocrática, dedução psicológica'],['Lançamento','03/2027'],['Preço','Gratuito, sem microtransações']],
   tags:['pixel art','simulação','Machado de Assis','Godot'],
   /* Para ligar o botão Press kit, cole o link na linha abaixo (entre as aspas vazias) */
-  links:[['Jogar a demo','https://eggotwin.itch.io/o-alienista',1],['Press kit','',0]].filter(function(l){return l[1]}),
-  fotos:[['tela-interrogatorio.webp','Interrogatório'],['tela-dossie.webp','Dossiê'],['tela-decretos.webp','Decretos'],['tela-tratamentos.webp','Tratamentos'],['tela-familia.webp','Família'],['tela-guia.webp','Guia de encaminhamento']],
+  links:[['Jogar a demo','jogo/',1],['itch.io','https://eggotwin.itch.io/o-alienista',0],['Press kit','',0]].filter(function(l){return l[1]}),
+  fotos:[['assets/tela-interrogatorio.webp','Interrogatório'],['assets/tela-dossie.webp','Dossiê'],['assets/tela-decretos.webp','Decretos'],['assets/tela-tratamentos.webp','Tratamentos'],['assets/tela-familia.webp','Família'],['assets/tela-guia.webp','Guia de encaminhamento']],
   premios:[['Melhor Narrativa Estudante','SBGames 2026'],['Melhor Ambientação','Power UP 2026'],['Melhor Trabalho Ensino Superior','FICE'],['Finalista: Melhor Jogo, Melhor Design e Serious Game Estudante','SBGames 2026'],['Seleção oficial','STUN']],
-  devlog:[['Bem-vindo à primeira DEMO','21 jun 2026','https://eggotwin.itch.io/o-alienista/devlog/1560181/bem-vindo-a-primeira-demo','Boas-vindas a todos que vão testar a primeira demo de O Alienista!\nÉ com muita empolgação que disponibilizo essa versão inicial do meu projeto. O objetivo principal desta etapa não é apresentar um jogo finalizado, mas sim construir a melhor experiência possível junto com vocês. Por isso, a sua participação é fundamental para mim!','devlog-demo.gif']]
+  devlog:[['Bem-vindo à primeira DEMO','21 jun 2026','https://eggotwin.itch.io/o-alienista/devlog/1560181/bem-vindo-a-primeira-demo','Boas-vindas a todos que vão testar a primeira demo de O Alienista!\nÉ com muita empolgação que disponibilizo essa versão inicial do meu projeto. O objetivo principal desta etapa não é apresentar um jogo finalizado, mas sim construir a melhor experiência possível junto com vocês. Por isso, a sua participação é fundamental para mim!','assets/devlog-demo.gif']]
  },
  cortico:{
   nome:'O Cortiço', sub:'No Meu Cortiço Não', status:'Em desenvolvimento',
   lead:'Uma simulação burocrática na era das inspeções sanitárias do Rio.',
-  capa:'capa-cortico.webp',
+  capa:'assets/capa-cortico.webp',
   texto:[
    'Novo jogo do EggoTwin, inspirado em O Cortiço, de Aluísio Azevedo. Uma simulação burocrática no estilo de Papers, Please, ambientada no Rio de Janeiro da época das inspeções sanitárias.',
    'Projeto em desenvolvimento ativo. As primeiras imagens e o diário de desenvolvimento aparecem aqui assim que estiverem prontos.'
@@ -286,34 +299,34 @@ function home(){
   det.innerHTML='<div class="topo"><span>Home</span></div>'+
    '<h1>EggoTwin</h1><p class="lead">Devlog e projetos de um estúdio solo que leva clássicos da literatura brasileira para os jogos.</p>'+
    '<p>Aqui ficam os jogos em que estou trabalhando e o diário de desenvolvimento de cada um. Escolha um projeto na lista ao lado ou no menu.</p>'+
-   '<div class="banner"><img src="banner.webp" alt="Banner do EggoTwin: cena do mercado de O Cortiço com a logo do estúdio"></div>'+
+   '<div class="banner"><img src="assets/banner.webp" alt="Banner do EggoTwin: cena do mercado de O Cortiço com a logo do estúdio"></div>'+
    '<h2>Projetos</h2><ul class="lista-d">'+ORDEM.map(function(k){var p=PROJETOS[k];return '<li><a href="#/'+k+'">'+esc(p.nome)+'</a><span>'+esc(p.status)+'</span></li>'}).join('')+'</ul>';
 }
 
-/* Devlogs de cada projeto: [título, data, link, trecho (\n separa parágrafos), imagem ou GIF opcional, ex.: 'devlog-demo.gif'] */
+/* Devlogs de cada projeto: [título, data, link, trecho (\n separa parágrafos), imagem ou GIF opcional, ex.: 'assets/devlog-demo.gif'] */
 /* Galeria: cada item é [arquivo, título, comentário que aparece no rodapé ao ampliar] */
 var G_PROJ=[
- ['tela-interrogatorio.webp','Interrogatório','Escreva aqui um comentário sobre esta imagem.'],
- ['tela-dossie.webp','Dossiê','Escreva aqui um comentário sobre esta imagem.'],
- ['tela-decretos.webp','Decretos','Escreva aqui um comentário sobre esta imagem.'],
- ['tela-tratamentos.webp','Tratamentos','Escreva aqui um comentário sobre esta imagem.'],
- ['tela-familia.webp','Família','Escreva aqui um comentário sobre esta imagem.'],
- ['tela-guia.webp','Guia','Escreva aqui um comentário sobre esta imagem.'],
- ['capa.webp','Capa de O Alienista','Escreva aqui um comentário sobre esta imagem.'],
- ['capa-cortico.webp','Capa de O Cortiço','Escreva aqui um comentário sobre esta imagem.'],
- ['banner.webp','Banner do EggoTwin','Escreva aqui um comentário sobre esta imagem.']
+ ['assets/tela-interrogatorio.webp','Interrogatório','Escreva aqui um comentário sobre esta imagem.'],
+ ['assets/tela-dossie.webp','Dossiê','Escreva aqui um comentário sobre esta imagem.'],
+ ['assets/tela-decretos.webp','Decretos','Escreva aqui um comentário sobre esta imagem.'],
+ ['assets/tela-tratamentos.webp','Tratamentos','Escreva aqui um comentário sobre esta imagem.'],
+ ['assets/tela-familia.webp','Família','Escreva aqui um comentário sobre esta imagem.'],
+ ['assets/tela-guia.webp','Guia','Escreva aqui um comentário sobre esta imagem.'],
+ ['assets/capa.webp','Capa de O Alienista','Escreva aqui um comentário sobre esta imagem.'],
+ ['assets/capa-cortico.webp','Capa de O Cortiço','Escreva aqui um comentário sobre esta imagem.'],
+ ['assets/banner.webp','Banner do EggoTwin','Escreva aqui um comentário sobre esta imagem.']
 ];
 var GALERIA=[
  {nome:'Projetos',fotos:G_PROJ},
  {nome:'Portfólio 2026',contain:true,fotos:[
-  ['portfolio-01.png','Portfólio','',1],
-  ['portfolio-02.png','Mercado e caranguejo','',1],
-  ['portfolio-03.png','Pinça de caranguejo','',1],
-  ['portfolio-04.png','Interface e personagens','',1],
-  ['portfolio-05.png','Casa','',1],
-  ['portfolio-06.png','Vegetação','',1],
-  ['portfolio-07.png','Tronco, formigas e cabana','',1],
-  ['portfolio-08.png','Retrato de palhaço','',1]
+  ['assets/portfolio-01.png','Portfólio','',1],
+  ['assets/portfolio-02.png','Mercado e caranguejo','',1],
+  ['assets/portfolio-03.png','Pinça de caranguejo','',1],
+  ['assets/portfolio-04.png','Interface e personagens','',1],
+  ['assets/portfolio-05.png','Casa','',1],
+  ['assets/portfolio-06.png','Vegetação','',1],
+  ['assets/portfolio-07.png','Tronco, formigas e cabana','',1],
+  ['assets/portfolio-08.png','Retrato de palhaço','',1]
  ]}
 ];
 function listaGaleria(){meio.innerHTML=''}
@@ -332,7 +345,7 @@ function projeto(k){
   h+='<div class="topo"><span>Projeto</span><span>'+(i+1)+' / '+ORDEM.length+'</span></div>';
   h+='<h1>'+esc(p.nome)+'</h1><div class="lead">'+esc(p.lead)+'</div>';
   if(p.capa)h+='<div class="hero"><img src="'+p.capa+'" alt="Capa de '+esc(p.nome)+'"></div>';
-  if(p.links.length)h+='<div class="links">'+p.links.map(function(l){return '<a class="btn'+(l[2]?'':' sec')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join('')+'</div>';
+  if(p.links.length)h+='<div class="links">'+p.links.map(function(l){return '<a class="btn'+(l[2]?'':' sec')+'" href="'+l[1]+'"'+(/^https?:/.test(l[1])?' target="_blank" rel="noopener"':'')+'>'+esc(l[0])+'</a>'}).join('')+'</div>';
   h+=p.texto.map(function(t){return '<p>'+esc(t)+'</p>'}).join('');
   h+='<dl class="meta">'+p.meta.map(function(m){return '<div><dt>'+esc(m[0])+'</dt><dd>'+esc(m[1])+'</dd></div>'}).join('')+'</dl>';
   h+='<div class="tags">'+p.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>';
@@ -368,14 +381,16 @@ window.addEventListener('hashchange',rota);rota();
 /* menu */
 document.querySelectorAll('.grupo-b').forEach(function(b){b.onclick=function(){var g=document.getElementById(b.dataset.g),o=g.hidden;g.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('i').textContent=o?'[-]':'[+]'}});
 /* temas */
-var NOMES={verde:'Verde',pb:'Preto e branco',bp:'Branco e preto',azul:'Azul e terracota'},SEQ=['verde','pb','bp','azul'];
+var NOMES={verde:'Verde',pb:'Preto e branco',bp:'Branco e preto',azul:'Azul e terracota',azul2:'Azul vivo e terracota',rosa:'Preto e rosa'},SEQ=['verde','pb','bp','azul','azul2','rosa'];
 var atual='verde';
 function tema(t){atual=t;document.documentElement.setAttribute('data-tema',t);
   document.getElementById('nt').textContent=NOMES[t];
   try{localStorage.setItem('eggotwin-tema',t)}catch(e){}}
 document.getElementById('abt').onclick=function(){tema(SEQ[(SEQ.indexOf(atual)+1)%SEQ.length])};
-var t0='verde';try{t0=localStorage.getItem('eggotwin-tema')||'verde'}catch(e){}
-tema(NOMES[t0]?t0:'verde');
+/* a cada carregamento da página, um tema diferente do último */
+var ult='';try{ult=localStorage.getItem('eggotwin-tema')||''}catch(e){}
+var outros=SEQ.filter(function(k){return k!==ult});
+tema(outros[Math.floor(Math.random()*outros.length)]);
 var bm=document.getElementById('bm'),lado=document.getElementById('lado');
 bm.onclick=function(){var o=lado.classList.toggle('aberto');bm.setAttribute('aria-expanded',o)};
 
