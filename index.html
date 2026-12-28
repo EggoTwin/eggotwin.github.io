@@ -90,7 +90,7 @@ nav a.on:hover{box-shadow:0 0 10px rgba(var(--ac),.28),inset 0 0 0 1px var(--lin
 .card:hover{border-color:var(--acento)}
 .card.on{border:1px dashed var(--acento);box-shadow:0 0 0 1px var(--acento)}
 .card .capa{aspect-ratio:16/9;background:var(--capa2);display:flex;align-items:center;justify-content:center;color:#ece3cc;font-size:40px;text-align:center;line-height:.95;padding:0}
-.card .capa img{width:100%;height:100%;object-fit:cover}
+.card .capa img{width:100%;height:100%;object-fit:cover;object-position:top}
 .card .capa.cort{background:linear-gradient(135deg,#b5502f,#4a1f10)}
 .card .capa{border-bottom:1px dashed var(--linha)}
 .card .info{padding:10px 14px 12px;background:var(--claro);color:var(--escuro)}
@@ -105,6 +105,7 @@ nav a.on:hover{box-shadow:0 0 10px rgba(var(--ac),.28),inset 0 0 0 1px var(--lin
 .lead{font-size:24px;color:var(--tinta2);margin:0 0 18px;line-height:1.25}
 .det p{margin:0 0 14px;max-width:62ch}
 .det .hero{border:1px dashed var(--linha);border-radius:6px;overflow:hidden;margin:0 0 18px;background:var(--capa2)}
+.det .hero img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
 .meta{margin:22px 0;border-top:1px solid var(--linha)}
 .meta div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--linha)}
 .meta dt{color:var(--tinta2)}.meta dd{margin:0;text-align:right}
@@ -218,7 +219,7 @@ nav a.on:hover{box-shadow:0 0 10px rgba(var(--ac),.28),inset 0 0 0 1px var(--lin
 /* ---- CONTEÚDO (edite aqui) ---- */
 var PROJETOS={
  alienista:{
-  nome:'O Alienista', sub:'São ou alienado?', status:'90% concluído',
+  nome:'O Alienista', card:'O Alienista - São ou Alienado', status:'90% concluído',
   lead:'Interne e trate loucos no primeiro hospício do Brasil.',
   capa:'assets/capa.webp',
   texto:[
@@ -234,7 +235,7 @@ var PROJETOS={
   devlog:[['Bem-vindo à primeira DEMO','21 jun 2026','https://eggotwin.itch.io/o-alienista/devlog/1560181/bem-vindo-a-primeira-demo','Boas-vindas a todos que vão testar a primeira demo de O Alienista!\nÉ com muita empolgação que disponibilizo essa versão inicial do meu projeto. O objetivo principal desta etapa não é apresentar um jogo finalizado, mas sim construir a melhor experiência possível junto com vocês. Por isso, a sua participação é fundamental para mim!','assets/devlog-demo.gif']]
  },
  cortico:{
-  nome:'O Cortiço', sub:'No Meu Cortiço Não', status:'Em desenvolvimento',
+  nome:'O Cortiço', card:'No Meu Cortiço Não', status:'Em desenvolvimento',
   lead:'Uma simulação burocrática na era das inspeções sanitárias do Rio.',
   capa:'assets/capa-cortico.webp',
   texto:[
@@ -260,7 +261,7 @@ function lista(sel){
   ORDEM.forEach(function(k){
     var p=PROJETOS[k],a=el('a','card'+(sel===k?' on':''));a.href='#/'+k;
     var capa=p.capa?'<div class="capa"><img src="'+p.capa+'" alt="" loading="lazy"></div>':'<div class="capa cort q">'+esc(p.nome)+'</div>';
-    a.innerHTML=capa+'<div class="info"><b>'+esc(p.nome)+'</b><span>'+esc(p.status)+' / '+esc(p.sub)+'</span></div>';
+    a.innerHTML=capa+'<div class="info"><b>'+esc(p.card)+'</b><span>'+esc(p.status)+'</span></div>';
     meio.appendChild(a);
   });
 }
